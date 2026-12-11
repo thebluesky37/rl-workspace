@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+
+# Track workspace Claude settings and Spec Kit skills (globally ignored by default)
+!.claude/
+.claude/settings.local.json
+.claude/worktrees/

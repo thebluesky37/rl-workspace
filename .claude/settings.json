@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/Users/thanhnguyen/rocket-level-backend",
+      "/Users/thanhnguyen/rocket-level-frontend",
+      "/Users/thanhnguyen/rl-social-connector",
+      "/Users/thanhnguyen/rl-ai-agent-worker",
+      "/Users/thanhnguyen/rl-ai-agent-dashboard-be"
+    ]
+  }
+}
