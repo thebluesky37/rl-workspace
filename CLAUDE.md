@@ -8,6 +8,28 @@ repositories listed below, and you edit them by absolute path.
 Respond in English. Write code comments, documentation, commit messages and pull request
 descriptions in English.
 
+## Read first
+
+- `docs/decisions.md`: product and process decisions the user already made. Do not re-ask them.
+  Add new decisions there, with the date, when the user makes them.
+- `docs/spec-history.md`: index of earlier specs stored in the connector and worker
+  repositories. Read the related ones before writing a spec in the same area, and add a row
+  when a workspace spec is completed.
+- At session start a hook prints each repository's branch and uncommitted files. Check that
+  output before planning or editing; switch branches only after confirming with the user if a
+  repository has uncommitted changes.
+
+## Workspace tooling
+
+- `.claude/hooks/repo-status.sh` (SessionStart): repository state summary.
+- `.claude/hooks/guard-bash.sh` (PreToolUse on Bash): denies pushing this workspace, adding a
+  remote to it and dropping databases; asks before `dotnet ef migrations add/remove`,
+  `dotnet ef database update`, `alembic downgrade` and `docker compose down -v`.
+- `.specify/templates/overrides/`: workspace versions of the spec, plan and tasks templates
+  with Affected Systems, Affected Repositories, Cross-Repository Contracts, Deploy Order and
+  repository-tagged tasks. Edit these, not the base templates, which `specify` upgrades
+  replace.
+
 ## Repositories
 
 | Repository | Path | What it is | Stack |

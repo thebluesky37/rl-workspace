@@ -1,0 +1,52 @@
+# Decisions
+
+Product and process decisions the user has made that are not obvious from the code. Read this
+before specifying work in the same area. Do not re-ask questions answered here. Add new
+decisions with their date when the user makes them.
+
+## Git and release process
+
+- **Commit identity (2026-11-03, 2026-11-26).** Every commit in every RocketLevel repository
+  has author and committer `Thanh Nguyen <Thanh.Nguyen@rocketlevel.com>`. The machine's
+  global git identity is a different person and must never appear on commits. Before
+  committing, check `git config --local user.email` and set it if missing.
+- **Commit prefixes (2026-11-28).** Every subject starts with `feat:`, `fix:`, `docs:`,
+  `test:`, `refactor:`, `chore:`, `perf:` or `ci:`. Do not rewrite pushed commits to add one.
+- **One branch per spec (2026-12-08, 2026-12-09).** A new spec gets a branch named after its
+  spec folder in each repository it changes, created from `origin/staging`. Fixes for an
+  existing feature stay on that feature's branch; do not create extra `fix/...` branches.
+  Social v2 publishing (spec 003) uses `003-social-publishing-all-platforms` in connector and
+  backend and `003-social-v2-create-publish` in the frontend.
+- **Release pull requests (2026-11-30, 2026-12-09).** When the user asks, create
+  `<feature-branch>-release` from the named `origin/release/<version>` branch and
+  cherry-pick only the feature commits. Never merge the feature branch, because staging is far
+  ahead of release. The frontend gets no release pull request. There is no Bitbucket CLI or
+  token here, so the user opens pull requests from the printed links.
+- **Workspace repository (2026-12-11).** `rl-workspace` is a local git repository only. Never
+  add a remote or push it.
+
+## Social v2 publishing (RLV2-4028)
+
+- **Platforms.** Publishing must support Facebook, Instagram, TikTok, Google Business Profile,
+  LinkedIn, X and YouTube.
+- **Approvals (2026-11-17).** The user confirmed all provider approvals exist: Meta App Review,
+  LinkedIn Community Management, TikTok Content Posting audit and Google OAuth verification.
+  No private-only or `SELF_ONLY` fallback is needed.
+- **Media source (2026-11-17).** Backend `Media.Url` is a public S3 URL
+  (`https://{bucket}.s3.amazonaws.com/{key}`). No presigned URLs.
+- **Scope of spec 003 (2026-11-26).** All remaining publishing is one feature: media
+  pipeline, Instagram, TikTok and YouTube, plus full Ayrshare v1 option parity (Reels, X
+  threads, long posts and long video, GBP Event/Offer/CTA, YouTube title, tags, category,
+  playlist, visibility and made-for-kids, LinkedIn thumbnail). Instagram Stories are out of
+  scope because v1 had no field for them.
+- **Media transfer (2026-11-26).** Hybrid: pass the public S3 URL to Facebook, Instagram and
+  Google Business Profile. The connector streams S3 bytes and uploads them for X, LinkedIn,
+  TikTok (`FILE_UPLOAD`, because `PULL_FROM_URL` needs domain verification) and YouTube. The
+  connector enforces an S3 host allowlist and size limits.
+- **TikTok privacy (2026-11-26).** Keep v1 behaviour: post as PUBLIC with interactions on
+  unless the creator disabled them; fail clearly if the account cannot post publicly; no new
+  editor fields. The user accepted the TikTok audit risk.
+- **YouTube slot.** YouTube had no connector adapter and no `SocialType` slot, so it needs a new
+  slot type, a migration and a read-view migration.
+- **Social v1 data migration (spec 005, RLV2-4033, 2026-12-08)** has its own backend branch
+  `005-social-v1-data-migration`, created from `staging`.

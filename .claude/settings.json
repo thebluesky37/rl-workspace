@@ -6,6 +6,70 @@
       "/Users/thanhnguyen/rl-social-connector",
       "/Users/thanhnguyen/rl-ai-agent-worker",
       "/Users/thanhnguyen/rl-ai-agent-dashboard-be"
+    ],
+    "allow": [
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet format *)",
+      "Bash(yarn typecheck)",
+      "Bash(yarn test)",
+      "Bash(yarn test:*)",
+      "Bash(yarn build)",
+      "Bash(yarn format:check)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run pytest)",
+      "Bash(python3 -m unittest *)",
+      "Bash(git status *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git diff)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch *)",
+      "Bash(git branch)",
+      "Bash(git fetch *)",
+      "Bash(git fetch)",
+      "Bash(git rev-parse *)",
+      "Bash(git rev-list *)",
+      "Bash(git -C * status *)",
+      "Bash(git -C * status)",
+      "Bash(git -C * diff *)",
+      "Bash(git -C * diff)",
+      "Bash(git -C * log *)",
+      "Bash(git -C * show *)",
+      "Bash(git -C * branch *)",
+      "Bash(git -C * fetch *)",
+      "Bash(git -C * rev-parse *)",
+      "Bash(git -C * rev-list *)",
+      "Bash(bash .specify/scripts/bash/*)",
+      "Bash(.specify/scripts/bash/*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/repo-status.sh",
+            "timeout": 30,
+            "statusMessage": "Checking RocketLevel repositories..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-bash.sh",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
     ]
   }
 }
