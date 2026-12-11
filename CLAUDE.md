@@ -158,7 +158,8 @@ Use `/speckit-specify`, then optionally `/speckit-clarify`, then `/speckit-plan`
   workspace is a local git repository on `main` with no remote, used only to version specs.
   Spec Kit's git extension is not installed, so it does not create branches here; the active
   feature is recorded in `.specify/feature.json`. Do not create feature branches in the
-  workspace; commit specs on `main` when the user asks.
+  workspace; commit specs on `main` when the user asks. Never add a remote to the workspace
+  or push it to Bitbucket or anywhere else; it stays local only.
 - `/speckit-specify`: before writing, read the code and docs in each repository the feature
   touches. List the affected repositories in the spec. Keep the spec about behaviour, not code.
 - `/speckit-plan`: the plan must have an "Affected repositories" section naming each repository,
