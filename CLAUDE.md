@@ -12,6 +12,8 @@ descriptions in English.
 
 - `docs/decisions.md`: product and process decisions the user already made. Do not re-ask them.
   Add new decisions there, with the date, when the user makes them.
+- `docs/glossary.md`: RocketLevel terms and where they live in code. Use these names in
+  specs. Entries marked "(confirm)" are unverified; ask the user before relying on them.
 - `docs/spec-history.md`: index of earlier specs stored in the connector and worker
   repositories. Read the related ones before writing a spec in the same area, and add a row
   when a workspace spec is completed.
