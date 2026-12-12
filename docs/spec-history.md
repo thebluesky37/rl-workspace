@@ -42,3 +42,4 @@ spec is completed so this file stays the single index.
 
 | Spec | Created | Repos touched | Summary |
 |------|---------|---------------|---------|
+| [002-social-v2-post-metrics](../specs/002-social-v2-post-metrics/spec.md) | 2026-12-11 | connector, backend, frontend | Per-post likes, comments, shares, views, reach, saves and reactions for Instagram, Facebook, TikTok, YouTube and LinkedIn Pages behind per-provider flags; age-based refresh; deleted posts retire. Implemented on branch `002-social-v2-post-metrics` in all three repos and merged to `staging` through connector PRs #47, #49–#53, backend #1111–#1112 and frontend #1072. Decisions in `implementation-decisions.md`. |

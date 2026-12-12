@@ -50,3 +50,16 @@ decisions with their date when the user makes them.
   slot type, a migration and a read-view migration.
 - **Social v1 data migration (spec 005, RLV2-4033, 2026-12-08)** has its own backend branch
   `005-social-v1-data-migration`, created from `staging`.
+
+## Social v2 post metrics (spec 002, 2026-12-11)
+
+- **Delegated decisions (2026-12-11).** The user asked Claude to run the Spec Kit flow end to
+  end and decide on its own. Every delegated decision and its reason is in
+  `specs/002-social-v2-post-metrics/implementation-decisions.md`; review there before changing them.
+- **Rollout.** Per-provider `PostAnalyticsEnabled` flags (Google: `YouTubePostAnalyticsEnabled`),
+  off by default in `appsettings.json`. On 2026-12-12 the user chose to turn all five on together
+  in `appsettings.Staging.json` and `appsettings.Production.json` instead of one at a time (D37).
+- **Totals, not increases.** Snapshots store provider totals; there is no v1-style increase table.
+- **Code review after implement (2026-12-11).** The user asked that the `code-review` skill always
+  runs after `/speckit-implement`. It is a mandatory `after_implement` hook in
+  `.specify/extensions.yml` and a rule in `CLAUDE.md`.

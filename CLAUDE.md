@@ -197,6 +197,11 @@ Use `/speckit-specify`, then optionally `/speckit-clarify`, then `/speckit-plan`
 - `/speckit-implement`: edit the sibling repositories directly by absolute path. Run each
   touched repository's own tests and formatters (listed above) before marking its tasks done.
   Update each repository's docs and API documentation when its contract changes.
+- After `/speckit-implement`, always run the `code-review` skill automatically, once per
+  repository the feature changed (feature branch diff against `origin/staging`). Fix the real
+  problems it reports, then rerun that repository's tests and formatters before reporting the
+  feature as done. `.specify/extensions.yml` registers this as a mandatory `after_implement`
+  hook. Never use the max or ultra review levels unless the user asks.
 
 ## Git rules for the code repositories
 

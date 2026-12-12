@@ -1,0 +1,12 @@
+# Workspace Spec Kit hooks. The speckit skills read this file before and after each phase.
+hooks:
+  after_implement:
+    - extension: workspace-code-review
+      command: code-review
+      description: Review the feature diff in every repository the implementation changed.
+      prompt: >-
+        Run the code-review skill on each affected repository's feature branch diff
+        against origin/staging, then fix the real problems it reports and rerun that
+        repository's tests and formatters.
+      optional: false
+      enabled: true
