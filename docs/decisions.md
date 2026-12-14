@@ -63,3 +63,35 @@ decisions with their date when the user makes them.
 - **Code review after implement (2026-12-11).** The user asked that the `code-review` skill always
   runs after `/speckit-implement`. It is a mandatory `after_implement` hook in
   `.specify/extensions.yml` and a rule in `CLAUDE.md`.
+
+## Custom action parameters and variable values (spec 003-custom-action-parameters, 2026-12-13)
+
+- **Missing value.** A variable-bound parameter is always sent, empty if there is no value. No Required toggle.
+- **Variable value.** Optional when creating a variable.
+- **Variable secrets (2026-12-13).** One `for-worker` API; secrets are sent encrypted with a dedicated key `RAA_VARIABLE_SECRET_KEY` shared by the AI agent service and the worker.
+- **AI agent ownership checks (2026-12-13).** Spec 003 adds them to variable endpoints only. The user will fix agent and action endpoints later, knowing that another client's user could read header keys or redirect a Secret Text.
+- **Variable value is a starting value (2026-12-13).** The agent does not update it during a call; Variable fields send the saved or call value. Fields that follow the caller use Description.
+- **Spec 003 branches (2026-12-13).** All repositories branch from `staging`, not `master` as the RLV2-4130 comment says.
+- **Agents without a client (2026-12-13).** For the new variable ownership check, any signed-in user may access variables of an agent with no client.
+
+## Worker logs variable values (2026-12-13)
+
+Decided by the user: the worker logs call and Text variable values, including contact data, to debug and trace issues. Secret values are never logged.
+
+Same day, extended: custom action request headers and bodies are logged too. Only secret variables are redacted, plus credentials typed directly into a header.
+
+## Use system's header (spec 004-custom-action-response-mapping, 2026-12-13)
+
+Decided by the user: ticking Use system's header means the custom action carries the header `X-Use-Secret: 1`. It exists so admins can set up RocketLevel actions more quickly.
+
+## Integration-managed actions (spec 004-custom-action-response-mapping, 2026-12-13)
+
+Decided by the user: on actions created by the GHL integration, name, address, method, headers and parameter structure are locked. Action description, parameter descriptions and response mapping stay editable. This narrows spec 003, which allowed editing all GHL parameters.
+
+## Spec 004 scope decisions (2026-12-13)
+
+Decided by the user:
+
+- With Use system's header ticked, an action may only reach the same agent's own GHL action endpoints.
+- Use system's header is shown on all custom actions, including GHL ones, and is off by default.
+- Spec 004 code goes on the existing branch `003-custom-action-parameters`; no new branch.
